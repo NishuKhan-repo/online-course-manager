@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="card lg:card-side bg-base-100 shadow-xl">
+  <!-- Left -->
+  <div class="bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 text-white p-10 flex flex-col justify-center">
+    <h1 class="text-3xl font-bold">🌟 Welcome to EduLearn</h1>
+    <ul class="mt-6 space-y-2">
+      <li>✅ Learn at your own pace</li>
+      <li>✅ Track your progress</li>
+      <li>✅ Earn certificates</li>
+      <li>✅ Connect with mentors</li>
+    </ul>
+  </div>
+  <!-- Right -->
+  <div class="card-body">
+    <h2 class="card-title">Create Account</h2>
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Username" class="input input-bordered w-full" required />
+      <input type="email" name="email" placeholder="Email" class="input input-bordered w-full" required />
+      <input type="password" name="password1" placeholder="Password" class="input input-bordered w-full" required />
+      <input type="password" name="password2" placeholder="Confirm Password" class="input input-bordered w-full" required />
+      <button type="submit" class="btn btn-primary w-full">Register 🚀</button>
+    </form>
+    <p class="text-center mt-4">
+      Already a member? <a href="{% url 'login' %}" class="link link-primary">Login</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

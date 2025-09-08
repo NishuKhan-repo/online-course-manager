@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="text-4xl font-bold mb-6">Welcome back, {{ user.username }} 🎉</h1>
+<p class="mb-8 text-lg">Here are your tutorial courses:</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for course in courses %}
+    <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition">
+      <div class="card-body">
+        <h2 class="card-title">{{ course.title }}</h2>
+        <p>{{ course.description|truncatechars:100 }}</p>
+        <p class="text-sm">👨‍🏫 Instructor: {{ course.instructor }}</p>
+        <div class="card-actions justify-end">
+          <a href="{% url 'course_detail' course.id %}" class="btn btn-primary">Continue →</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="alert alert-info col-span-3">✨ You are not enrolled in any tutorial yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

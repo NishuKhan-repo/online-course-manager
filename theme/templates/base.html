@@ -1,0 +1,84 @@
+{% load static %}
+{% load static tailwind_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}EduLearn{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- DaisyUI Theme -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.6.0/dist/full.css" rel="stylesheet">
+  <!-- Lottie Web -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <style>
+    /* Make sure background animation stays behind everything */
+    #bg-animation {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.6; /* soften effect */
+    }
+    body {
+      background: linear-gradient(to top right, #12343b, #fde68a); /* fallback gradient */
+    }
+
+    img{
+      width: 30px;
+      height: 30px;
+
+    }
+  </style>
+</head>
+<body data-theme="dark" class="min-h-screen flex flex-col text-white">
+
+  
+
+  <!-- Navbar -->
+  <div class="navbar bg-gradient-to-r from-cyan-950 to-amber-200 text-white px-6 shadow-lg py-4 flex justify-between items-center">
+    <div class="flex-1">
+      <a href="{% url 'home' %}" class="btn btn-ghost normal-case text-2xl">🌟 EduLearn</a>
+    </div>
+    <div class="flex-none space-x-2">
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="btn btn-sm">Dashboard</a>
+        <a href="{% url 'profile' %}" > <img src="https://cdn-icons-png.flaticon.com/128/9131/9131646.png" alt="profile"></a>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn-sm">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-warning btn-sm">Register</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Animated Background -->
+  {% comment %} <div id="bg-animation"></div> {% endcomment %}
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 relative z-10">{% block content %}{% endblock %}</main>
+
+ <lottie-player
+    src="{% static 'animations/study-animation.json' %}"
+    background="transparent"
+    speed="1"
+    style="width: 600px; height: 600px; margin-top: 50px;  align-self: center; position: fixed;"
+    loop
+    autoplay>
+  </lottie-player>
+
+  <!-- Footer -->
+  <footer class="footer footer-center p-4 bg-gradient-to-r from-amber-200 to-cyan-900 text-amber shadow-lg py-4 relative z-10">
+    <p>© 2025 EduLearn | Empowering Education 🌍</p>
+  </footer>
+
+  <!-- Lottie Init -->
+  {% comment %} <script>
+    lottie.loadAnimation({
+      container: document.getElementById('bg-animation'),
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: "{% static 'animations/study-animation.json' %}" // animation file
+    });
+  </script> {% endcomment %}
+</body>
+</html>
